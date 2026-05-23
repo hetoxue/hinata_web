@@ -1,0 +1,116 @@
+:root,
+html[data-theme='light'] {
+  --app-bg: #f1f5f9;
+  --app-surface: #ffffff;
+  --app-text: #0f172a;
+  --app-text-muted: #64748b;
+  --app-border: #e2e8f0;
+  --app-border-strong: #cbd5e1;
+  --app-code-bg: #f1f5f9;
+}
+
+html[data-theme='dark'] {
+  --app-bg: #101014;
+  --app-surface: #18181c;
+  --app-text: #e5e7eb;
+  --app-text-muted: #94a3b8;
+  --app-border: #2d2d34;
+  --app-border-strong: #3f3f46;
+  --app-code-bg: #27272a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.45;
+  color: var(--app-text);
+  background: var(--app-bg);
+}
+
+#app {
+  min-height: 100vh;
+}
+
+:root {
+  --topbar-height: 48px;
+  --page-padding-x: 20px;
+  --content-top-gap: 24px;
+  /* 身份证约 85.6×54mm */
+  --card-ratio: 85.6 / 54;
+  --card-max-w: 272px;
+}
+
+@media (min-width: 480px) {
+  :root {
+    --page-padding-x: 24px;
+    --content-top-gap: 28px;
+  }
+}
+
+.app-shell {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: calc(var(--topbar-height) + var(--content-top-gap)) var(--page-padding-x) 72px;
+}
+
+.section-heading {
+  margin: 0 0 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--app-text);
+}
+
+.block {
+  margin-bottom: 16px;
+}
+
+.block--compact {
+  margin-bottom: 14px;
+}
+
+.block--compact .section-heading {
+  margin-bottom: 4px;
+}
+
+.hint {
+  margin: 0 0 8px;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+.hint--muted {
+  color: var(--app-text-muted);
+}
+
+.hint--tight {
+  margin-bottom: 6px;
+}
+
+.card-wall {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  justify-items: center;
+}
+
+.card-wall > * {
+  width: 100%;
+  max-width: var(--card-max-w);
+}
+
+@media (min-width: 580px) {
+  .card-wall {
+    grid-template-columns: repeat(auto-fill, minmax(220px, var(--card-max-w)));
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .card-wall > * {
+    max-width: var(--card-max-w);
+  }
+}
